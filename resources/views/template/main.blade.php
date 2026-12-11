@@ -15,7 +15,7 @@
      <!-- partial view -->
      @include('template.header')
 
-     <!-- margined for child views -->
+     <!-- margined for ALL child views -->
     <div class="container my-3">
           @yield('content')
     </div>

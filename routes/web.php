@@ -5,6 +5,9 @@ use App\Http\Controllers\NinjagoController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+// Run Server for mult devices
+// php artisan serve --host=0.0.0.0 --port=8000
+
 // Look for UserController.php -------------------------------------------------------------
 // Grid & Icon Button
 // Route::get('/', [UserController::class, 'create']);
@@ -44,15 +47,23 @@ Route::get('sample', [UserController::class, 'sample'])->name('sampleMarquee');
 Route::get('simple', [CalculateController::class,'index']);
 Route::post('simple', [CalculateController::class,'compute'])->name('compute.submit');
 
-
-// Look for NinjagoController.php ------------------------------------------------------------
-// Pricing Page (Assignment 1) 
-Route::get('/ninjago/pricing', [NinjagoController::class, 'pricing']);
-
-
 // Table of User Records - Nov 27 OL Demo
 Route::get('/users', [UserController::class, 'usersView'])->name('users.list');
 
+
+// NINBLOG - ASSIGNMENT 2 --------------------------------------------------------------------
+// Look for NinjagoController.php 
+Route::group(['prefix' => '/ninjago'], function() {
+    Route::get('/users', [NinjagoController::class, 'showUserList'])->name('userList.show');
+    Route::post('/users', [NinjagoController::class, 'addUser'])->name('userList.submit');
+
+    Route::get('/create', [NinjagoController::class, 'showCreate'])->name('create.show');
+    Route::post('/create', [NinjagoController::class, 'addBlog'])->name('blog.submit');
+
+    Route::get('/blogs', [NinjagoController::class, 'showBlogs'])->name('blogs.show');
+    // Pricing Page (Assignment 1) 
+    Route::get('/pricing', [NinjagoController::class, 'showPricing'])->name('pricing.show');
+});
 
 
 // FALLBACK ROUTES - a custom built page in 404 not found 

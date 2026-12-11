@@ -1,4 +1,4 @@
-@extends('template.main')
+@extends('ninjago.Main')
 
 @section('title', "Ninjago: Pricing")
 
